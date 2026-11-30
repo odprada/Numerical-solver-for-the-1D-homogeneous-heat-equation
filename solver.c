@@ -89,17 +89,17 @@ int main(int argc, char *argv[]) {
     if(mode == 0){
         for (long n = 0; n < steps; n++){
             //1. Exchange
-            if(myrank>0){
-                MPI_Send(&u_local[1], 1, MPI_DOUBLE, myrank-1, 1, MPI_COMM_WORLD);
-            }
             if (myrank < size-1){
                 MPI_Recv(&u_local[local_size-1], 1, MPI_DOUBLE, myrank+1, 1, MPI_COMM_WORLD, &Status);
             }
-            if (myrank < size-1){
-                MPI_Send(&u_local[local_size-2], 1, MPI_DOUBLE, myrank+1, 2, MPI_COMM_WORLD);
+            if(myrank>0){
+                MPI_Send(&u_local[1], 1, MPI_DOUBLE, myrank-1, 1, MPI_COMM_WORLD);
             }
             if (myrank > 0){
                 MPI_Recv(&u_local[0], 1, MPI_DOUBLE, myrank-1, 2, MPI_COMM_WORLD, &Status);
+            }
+            if (myrank < size-1){
+                MPI_Send(&u_local[local_size-2], 1, MPI_DOUBLE, myrank+1, 2, MPI_COMM_WORLD);
             }
 
             //2. Update
